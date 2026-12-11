@@ -39,7 +39,7 @@
 <rect x="60" y="385" width="440" height="23" class="dimhead"/>
 <text x="84" y="392" class="head">dim_customer</text>
 <text x="84" y="438" class="body" style="font-size:16px">PK customer_key | customer_id</text>
-<text x="84" y="465" class="body" style="font-size:16px">customer_base_id (inferred)</text>
+<text x="84" y="465" class="body" style="font-size:16px">customer_base_id (= customer_id)</text>
 <text x="84" y="492" class="body" style="font-size:16px">customer_name | segment</text>
 <rect x="60" y="600" width="440" height="150" rx="12" class="card"/>
 <rect x="60" y="600" width="440" height="48" rx="12" class="dimhead"/>

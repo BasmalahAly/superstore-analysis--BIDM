@@ -29,11 +29,10 @@ CREATE TABLE dbo.dim_date (
 CREATE TABLE dbo.dim_customer (
     customer_key INT NOT NULL PRIMARY KEY,
     customer_id NVARCHAR(32) NOT NULL UNIQUE,
-    customer_base_id NVARCHAR(16) NOT NULL,
+    customer_base_id NVARCHAR(32) NOT NULL UNIQUE,
     customer_name NVARCHAR(120) NOT NULL,
     segment NVARCHAR(40) NOT NULL
 );
-CREATE INDEX ix_customer_base_id ON dbo.dim_customer(customer_base_id);
 CREATE TABLE dbo.dim_product (
     product_key INT NOT NULL PRIMARY KEY,
     product_id NVARCHAR(32) NOT NULL UNIQUE,
