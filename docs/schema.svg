@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1270" viewBox="0 0 1920 1270">
+<defs>
+ <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10 z" fill="#7890a0"/></marker>
+ <style>
+  text{font-family:Arial,Segoe UI,sans-serif;fill:#20384c}
+  .title{font-size:30px;font-weight:700} .subtitle{font-size:16px;fill:#63798b}
+  .head{font-size:19px;font-weight:700;fill:#fff} .body{font-size:16px}
+  .small{font-size:13px;fill:#5c7182} .card{fill:#f4f7fa;stroke:#71899c;stroke-width:2}
+  .fact{fill:#fff3df;stroke:#bd8127;stroke-width:2.5}
+  .dimhead{fill:#315c78} .facthead{fill:#99600e}
+  .link{fill:none;stroke:#8295a4;stroke-width:2.3;marker-end:url(#arrow)}
+  .snowflake{fill:none;stroke:#b0864b;stroke-width:2.1;stroke-dasharray:8 6;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="60" y="55" class="title">Superstore USA - Snowflake Schema and Fact Constellation</text>
+<text x="60" y="84" class="subtitle">Geography snowflakes to Region; FactSales and FactReturns share the conformed Region dimension.</text>
+
+<path d="M500 180 C575 180 590 415 650 435" class="link"/>
+<path d="M500 215 C580 215 590 475 650 495" class="link"/>
+<path d="M500 430 C570 430 600 575 650 585" class="link"/>
+<path d="M500 675 C575 675 600 700 650 715" class="link"/>
+<path d="M850 960 L850 860" class="link"/>
+<path d="M1430 180 C1350 180 1320 420 1250 445" class="link"/>
+<path d="M1430 400 C1350 400 1320 560 1250 585" class="link"/>
+<path d="M1430 625 C1350 625 1320 725 1250 745" class="link"/>
+<path d="M1775 705 L1775 870" class="link"/>
+<path d="M1100 1045 L1350 1045 L1350 740 L1545 740 L1545 705" class="snowflake"/>
+<text x="545" y="326" class="small">1 : *</text><text x="1285" y="326" class="small">1 : *</text>
+<rect x="60" y="110" width="440" height="155" rx="12" class="card"/>
+<rect x="60" y="110" width="440" height="48" rx="12" class="dimhead"/>
+<rect x="60" y="135" width="440" height="23" class="dimhead"/>
+<text x="84" y="142" class="head">dim_date</text>
+<text x="84" y="188" class="body" style="font-size:16px">PK date_key | full_date</text>
+<text x="84" y="215" class="body" style="font-size:16px">2012-01-01 to 2016-12-31</text>
+<text x="84" y="242" class="body" style="font-size:16px">year | quarter | month | day | weekday</text>
+<rect x="60" y="360" width="440" height="185" rx="12" class="card"/>
+<rect x="60" y="360" width="440" height="48" rx="12" class="dimhead"/>
+<rect x="60" y="385" width="440" height="23" class="dimhead"/>
+<text x="84" y="392" class="head">dim_customer</text>
+<text x="84" y="438" class="body" style="font-size:16px">PK customer_key | customer_id</text>
+<text x="84" y="465" class="body" style="font-size:16px">customer_base_id (inferred)</text>
+<text x="84" y="492" class="body" style="font-size:16px">customer_name | segment</text>
+<rect x="60" y="600" width="440" height="150" rx="12" class="card"/>
+<rect x="60" y="600" width="440" height="48" rx="12" class="dimhead"/>
+<rect x="60" y="625" width="440" height="23" class="dimhead"/>
+<text x="84" y="632" class="head">dim_product</text>
+<text x="84" y="678" class="body" style="font-size:16px">PK product_key | product_id</text>
+<text x="84" y="705" class="body" style="font-size:16px">product_name | category | sub_category</text>
+<rect x="600" y="960" width="500" height="170" rx="12" class="card"/>
+<rect x="600" y="960" width="500" height="48" rx="12" class="dimhead"/>
+<rect x="600" y="985" width="500" height="23" class="dimhead"/>
+<text x="624" y="992" class="head">dim_geography</text>
+<text x="624" y="1038" class="body" style="font-size:16px">PK geography_key | country | state | city</text>
+<text x="624" y="1065" class="body" style="font-size:16px">postal_code | FK region_key</text>
+<rect x="1430" y="115" width="430" height="140" rx="12" class="card"/>
+<rect x="1430" y="115" width="430" height="48" rx="12" class="dimhead"/>
+<rect x="1430" y="140" width="430" height="23" class="dimhead"/>
+<text x="1454" y="147" class="head">dim_ship_mode</text>
+<text x="1454" y="193" class="body" style="font-size:16px">PK ship_mode_key | ship_mode</text>
+<rect x="1430" y="330" width="430" height="140" rx="12" class="card"/>
+<rect x="1430" y="330" width="430" height="48" rx="12" class="dimhead"/>
+<rect x="1430" y="355" width="430" height="23" class="dimhead"/>
+<text x="1454" y="362" class="head">dim_order_priority</text>
+<text x="1454" y="408" class="body" style="font-size:16px">PK priority_key | priority_name</text>
+<rect x="1430" y="545" width="430" height="160" rx="12" class="card"/>
+<rect x="1430" y="545" width="430" height="48" rx="12" class="dimhead"/>
+<rect x="1430" y="570" width="430" height="23" class="dimhead"/>
+<text x="1454" y="577" class="head">dim_region</text>
+<text x="1454" y="623" class="body" style="font-size:16px">PK region_key | region_name</text>
+<text x="1454" y="650" class="body" style="font-size:16px">regional_manager</text>
+<rect x="1430" y="870" width="430" height="210" rx="12" class="fact"/>
+<rect x="1430" y="870" width="430" height="48" rx="12" class="facthead"/>
+<rect x="1430" y="895" width="430" height="23" class="facthead"/>
+<text x="1454" y="902" class="head">fact_returns</text>
+<text x="1454" y="948" class="body" style="font-size:15px">PK return_key | order_id (unique)</text>
+<text x="1454" y="976" class="body" style="font-size:15px">FK region_key | return_count = 1</text>
+<text x="1454" y="1004" class="body" style="font-size:15px">source_region (as supplied)</text>
+<text x="1454" y="1032" class="body" style="font-size:15px">Grain: one row per returned order</text>
+<rect x="650" y="330" width="600" height="530" rx="12" class="fact"/>
+<rect x="650" y="330" width="600" height="48" rx="12" class="facthead"/>
+<rect x="650" y="355" width="600" height="23" class="facthead"/>
+<text x="674" y="362" class="head">fact_sales</text>
+<text x="674" y="408" class="body" style="font-size:16px">PK sales_key | source_row_id (unique)</text>
+<text x="674" y="444" class="body" style="font-size:16px">Degenerate identifier: order_id</text>
+<text x="674" y="480" class="body" style="font-size:16px">FK order_date_key | ship_date_key</text>
+<text x="674" y="516" class="body" style="font-size:16px">FK customer_key | product_key</text>
+<text x="674" y="552" class="body" style="font-size:16px">FK geography_key | region_key</text>
+<text x="674" y="588" class="body" style="font-size:16px">FK ship_mode_key | priority_key</text>
+<text x="674" y="624" class="body" style="font-size:16px">Measures</text>
+<text x="674" y="660" class="body" style="font-size:16px">sales | quantity | discount</text>
+<text x="674" y="696" class="body" style="font-size:16px">profit | shipping_cost | is_returned</text>
+<text x="674" y="732" class="body" style="font-size:16px">Grain: one product line per order</text>
+<text x="1115" y="1020" class="small">Geography references Region</text>
+<line x1="60" y1="1175" x2="100" y2="1175" class="link"/><text x="115" y="1181" class="small">Dimension to fact relationship (1 to many)</text>
+<line x1="520" y1="1175" x2="560" y2="1175" class="snowflake"/><text x="575" y="1181" class="small">Geography uses region_key; region name/manager are in dim_region</text>
+<text x="60" y="1225" class="small">dim_region is shared by both facts; FactSales also stores region_key for direct, consistent regional analysis.</text>
+<text x="60" y="1248" class="small">The workbook has no return date. Returned-order counts belong to FactReturns; is_returned repeats across sales lines.</text>
+</svg>

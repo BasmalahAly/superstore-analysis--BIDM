@@ -1,0 +1,136 @@
+{
+  "database_engine": "MySQL",
+  "database_name": "superstore_dw",
+  "schema_classification": "Snowflake Schema + Fact Constellation (Galaxy)",
+  "source_workbook": "Sample_Superstore_USA_original.xls",
+  "source_sheets": {
+    "Orders": 9994,
+    "Returns": 227,
+    "People": 4
+  },
+  "exact_duplicate_rows_by_source_sheet": {
+    "Orders": 0,
+    "Returns": 0,
+    "People": 0
+  },
+  "missing_values_by_source_sheet": {
+    "Orders": {
+      "Row ID": 0,
+      "Order ID": 0,
+      "Order Date": 0,
+      "Ship Date": 0,
+      "Ship Mode": 0,
+      "Customer ID": 0,
+      "Customer Name": 0,
+      "Segment": 0,
+      "Postal Code": 0,
+      "City": 0,
+      "State": 0,
+      "Country": 0,
+      "Region": 0,
+      "Market": 0,
+      "Product ID": 0,
+      "Category": 0,
+      "Sub-Category": 0,
+      "Product Name": 0,
+      "Sales": 0,
+      "Quantity": 0,
+      "Discount": 0,
+      "Profit": 0,
+      "Shipping Cost": 0,
+      "Order Priority": 0
+    },
+    "Returns": {
+      "Returned": 0,
+      "Order ID": 0,
+      "Region": 0
+    },
+    "People": {
+      "Person": 0,
+      "Region": 0
+    }
+  },
+  "missing_values_policy": {
+    "required_fields": "Fail the ETL and report the affected column/field; preserve original workbook and do not invent replacement values.",
+    "optional_postal_code": "Keep as NULL; never infer postal codes from city/state."
+  },
+  "cleaned_sales_rows": 9994,
+  "distinct_orders": 4998,
+  "returned_orders": 227,
+  "returned_sales_lines": 468,
+  "source_customer_ids": 2501,
+  "distinct_customer_base_ids_inferred": 793,
+  "distinct_customer_names": 793,
+  "customer_base_id_rule": "customer_id without its last four characters; suffix meaning is not defined in the workbook.",
+  "customer_base_id_name_conflicts": 0,
+  "customer_name_base_id_conflicts": 0,
+  "orders_with_lines_across_multiple_regions": 11,
+  "multi_region_order_ids": [
+    "CA-2012-CS12355140-41135",
+    "CA-2013-EM13960140-41548",
+    "CA-2013-KB16240140-41585",
+    "CA-2013-PJ18835140-41592",
+    "CA-2014-BW11200140-41940",
+    "CA-2014-GT14710140-41689",
+    "CA-2014-JE15715140-41999",
+    "CA-2014-JG15160140-41979",
+    "CA-2015-AG10330140-42361",
+    "CA-2015-HM14860140-42221",
+    "CA-2015-RD19585140-42189"
+  ],
+  "returned_order_region_mismatches_corrected_to_order_line_majority": 1,
+  "returned_order_region_mismatch_ids": [
+    "CA-2013-EM13960140-41548"
+  ],
+  "duplicate_source_row_ids_after_cleaning": 0,
+  "order_date_min": "2012-01-04",
+  "order_date_max": "2015-12-31",
+  "ship_date_min": "2012-01-08",
+  "ship_date_max": "2016-01-06",
+  "ship_date_before_order_date": 0,
+  "negative_sales_rows": 0,
+  "nonpositive_quantity_rows": 0,
+  "date_dimension_calendar": {
+    "start": "2012-01-01",
+    "end": "2016-12-31",
+    "rows": 1827,
+    "continuous": true
+  },
+  "loaded_table_rows": {
+    "dim_date": 1827,
+    "dim_customer": 2501,
+    "dim_product": 1841,
+    "dim_region": 4,
+    "dim_geography": 632,
+    "dim_ship_mode": 4,
+    "dim_order_priority": 4,
+    "fact_sales": 9994,
+    "fact_returns": 227
+  },
+  "relationship_errors": 0,
+  "date_dimension": {
+    "min": "2012-01-01",
+    "max": "2016-12-31",
+    "distinct_dates": 1827,
+    "rows": 1827
+  },
+  "mysql_export_file": "database/superstore_dw_dump.sql",
+  "mysql_export_size_bytes": 3185366,
+  "mysql_export_rows": {
+    "dim_date": 1827,
+    "dim_customer": 2501,
+    "dim_product": 1841,
+    "dim_region": 4,
+    "dim_geography": 632,
+    "dim_ship_mode": 4,
+    "dim_order_priority": 4,
+    "fact_sales": 9994,
+    "fact_returns": 227
+  },
+  "design_notes": [
+    "dim_geography references dim_region (snowflake relationship).",
+    "dim_region is conformed across FactSales and FactReturns; FactSales also retains region_key for direct regional grouping and consistent aggregation across both facts.",
+    "The suffix removed to form customer_base_id is not described by the source; its distinct count is an inferred grouping, not a source-certified count of real people.",
+    "Return dates are absent from the source and are not inferred."
+  ]
+}
