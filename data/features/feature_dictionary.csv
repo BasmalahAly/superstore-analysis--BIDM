@@ -1,0 +1,183 @@
+file,column,role,data_type,description,how_created
+features_for_mining.csv,source_row_id,id,int64,Order-line key from fact_sales.source_row_id.,From the warehouse.
+features_for_mining.csv,order_id,id,str,Order identifier. Lines of one order share it; use it for grouped cross-validation.,From the warehouse.
+features_for_mining.csv,customer_id,id,str,Customer identifier (dim_customer.customer_id).,From the warehouse.
+features_for_mining.csv,sales_z,input,float64,Standardized log1p(sales).,log1p then StandardScaler.
+features_for_mining.csv,quantity_z,input,float64,Standardized quantity.,StandardScaler.
+features_for_mining.csv,discount_z,input,float64,Standardized discount.,StandardScaler.
+features_for_mining.csv,shipping_cost_z,input,float64,Standardized log1p(shipping_cost).,log1p then StandardScaler.
+features_for_mining.csv,delivery_days_z,input,float64,Standardized delivery_days.,StandardScaler.
+features_for_mining.csv,unit_price_z,input,float64,Standardized log1p(unit_price).,log1p then StandardScaler.
+features_for_mining.csv,shipping_cost_ratio_z,input,float64,Standardized shipping_cost_ratio (winsorized 1%-99%).,Winsorize then StandardScaler.
+features_for_mining.csv,high_discount,input,int64,1 if discount is above 20%.,discount > 0.20.
+features_for_mining.csv,order_year,input,int32,Year of the order.,From order date.
+features_for_mining.csv,order_quarter,input,int32,Quarter of the order (1-4).,From order date.
+features_for_mining.csv,order_month,input,int32,Month of the order (1-12).,From order date.
+features_for_mining.csv,order_dayofweek,input,int32,Day of week of the order (0 = Monday ... 6 = Sunday).,From order date.
+features_for_mining.csv,is_weekend,input,int64,1 if the order was placed on Saturday or Sunday.,order_dayofweek >= 5.
+features_for_mining.csv,category_Furniture,input,int64,"1 if category = 'Furniture', otherwise 0.",One-hot encoding.
+features_for_mining.csv,category_Office Supplies,input,int64,"1 if category = 'Office Supplies', otherwise 0.",One-hot encoding.
+features_for_mining.csv,category_Technology,input,int64,"1 if category = 'Technology', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Accessories,input,int64,"1 if sub_category = 'Accessories', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Appliances,input,int64,"1 if sub_category = 'Appliances', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Art,input,int64,"1 if sub_category = 'Art', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Binders,input,int64,"1 if sub_category = 'Binders', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Bookcases,input,int64,"1 if sub_category = 'Bookcases', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Chairs,input,int64,"1 if sub_category = 'Chairs', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Copiers,input,int64,"1 if sub_category = 'Copiers', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Envelopes,input,int64,"1 if sub_category = 'Envelopes', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Fasteners,input,int64,"1 if sub_category = 'Fasteners', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Furnishings,input,int64,"1 if sub_category = 'Furnishings', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Labels,input,int64,"1 if sub_category = 'Labels', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Machines,input,int64,"1 if sub_category = 'Machines', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Paper,input,int64,"1 if sub_category = 'Paper', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Phones,input,int64,"1 if sub_category = 'Phones', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Storage,input,int64,"1 if sub_category = 'Storage', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Supplies,input,int64,"1 if sub_category = 'Supplies', otherwise 0.",One-hot encoding.
+features_for_mining.csv,sub_category_Tables,input,int64,"1 if sub_category = 'Tables', otherwise 0.",One-hot encoding.
+features_for_mining.csv,segment_Consumer,input,int64,"1 if segment = 'Consumer', otherwise 0.",One-hot encoding.
+features_for_mining.csv,segment_Corporate,input,int64,"1 if segment = 'Corporate', otherwise 0.",One-hot encoding.
+features_for_mining.csv,segment_Home Office,input,int64,"1 if segment = 'Home Office', otherwise 0.",One-hot encoding.
+features_for_mining.csv,region_Central US,input,int64,"1 if region = 'Central US', otherwise 0.",One-hot encoding.
+features_for_mining.csv,region_Eastern US,input,int64,"1 if region = 'Eastern US', otherwise 0.",One-hot encoding.
+features_for_mining.csv,region_Southern US,input,int64,"1 if region = 'Southern US', otherwise 0.",One-hot encoding.
+features_for_mining.csv,region_Western US,input,int64,"1 if region = 'Western US', otherwise 0.",One-hot encoding.
+features_for_mining.csv,ship_mode_First Class,input,int64,"1 if ship_mode = 'First Class', otherwise 0.",One-hot encoding.
+features_for_mining.csv,ship_mode_Same Day,input,int64,"1 if ship_mode = 'Same Day', otherwise 0.",One-hot encoding.
+features_for_mining.csv,ship_mode_Second Class,input,int64,"1 if ship_mode = 'Second Class', otherwise 0.",One-hot encoding.
+features_for_mining.csv,ship_mode_Standard Class,input,int64,"1 if ship_mode = 'Standard Class', otherwise 0.",One-hot encoding.
+features_for_mining.csv,order_priority_Critical,input,int64,"1 if order_priority = 'Critical', otherwise 0.",One-hot encoding.
+features_for_mining.csv,order_priority_High,input,int64,"1 if order_priority = 'High', otherwise 0.",One-hot encoding.
+features_for_mining.csv,order_priority_Low,input,int64,"1 if order_priority = 'Low', otherwise 0.",One-hot encoding.
+features_for_mining.csv,order_priority_Medium,input,int64,"1 if order_priority = 'Medium', otherwise 0.",One-hot encoding.
+features_for_mining.csv,profit,outcome,float64,Profit of the line in USD. Do NOT use as an input when predicting is_loss_making (leakage).,fact_sales.profit.
+features_for_mining.csv,profit_margin,outcome,float64,Profit divided by sales. Do NOT use as an input when predicting is_loss_making (leakage).,profit / sales.
+features_for_mining.csv,is_loss_making,target,int64,TARGET for line-level classification: 1 if profit < 0 (18.7% of lines).,profit < 0.
+features_for_mining.csv,is_returned,target,int64,Return flag. At line level it repeats for every line of a returned order; for return prediction use the order-level file.,fact_sales.is_returned.
+features_for_mining_unscaled.csv,source_row_id,id,int64,Order-line key from fact_sales.source_row_id.,From the warehouse.
+features_for_mining_unscaled.csv,order_id,id,str,Order identifier. Lines of one order share it; use it for grouped cross-validation.,From the warehouse.
+features_for_mining_unscaled.csv,customer_id,id,str,Customer identifier (dim_customer.customer_id).,From the warehouse.
+features_for_mining_unscaled.csv,order_date,label,str,Order date (YYYY-MM-DD).,dim_date.full_date via order_date_key.
+features_for_mining_unscaled.csv,ship_date,label,str,Ship date (YYYY-MM-DD).,dim_date.full_date via ship_date_key.
+features_for_mining_unscaled.csv,product_id,label,str,Product identifier.,dim_product.
+features_for_mining_unscaled.csv,product_name,label,str,Product name (free text; use for text mining).,dim_product.
+features_for_mining_unscaled.csv,category,input,str,Product category (3 values).,dim_product.
+features_for_mining_unscaled.csv,sub_category,input,str,Product sub-category (17 values).,dim_product.
+features_for_mining_unscaled.csv,segment,input,str,"Customer segment (Consumer, Corporate, Home Office).",dim_customer.
+features_for_mining_unscaled.csv,region,input,str,Sales region of the line (4 values).,dim_region via fact_sales.region_key.
+features_for_mining_unscaled.csv,state,label,str,US state (49 values).,dim_geography.
+features_for_mining_unscaled.csv,city,label,str,City.,dim_geography.
+features_for_mining_unscaled.csv,ship_mode,input,str,Shipping mode (4 values).,dim_ship_mode.
+features_for_mining_unscaled.csv,order_priority,input,str,"Order priority (Low, Medium, High, Critical).",dim_order_priority.
+features_for_mining_unscaled.csv,sales,input,float64,Sales amount of the line in USD (after discount).,fact_sales.sales.
+features_for_mining_unscaled.csv,quantity,input,int64,Units on the line.,fact_sales.quantity.
+features_for_mining_unscaled.csv,discount,input,float64,Discount rate on the line (0 to 0.8).,fact_sales.discount.
+features_for_mining_unscaled.csv,shipping_cost,input,float64,Shipping cost of the line in USD.,fact_sales.shipping_cost.
+features_for_mining_unscaled.csv,delivery_days,input,int64,Days from order date to ship date.,ship_date - order_date.
+features_for_mining_unscaled.csv,unit_price,input,float64,Net price per unit in USD.,sales / quantity.
+features_for_mining_unscaled.csv,shipping_cost_ratio,input,float64,Shipping cost divided by sales.,shipping_cost / sales.
+features_for_mining_unscaled.csv,high_discount,input,int64,1 if discount is above 20%.,discount > 0.20.
+features_for_mining_unscaled.csv,order_year,input,int32,Year of the order.,From order date.
+features_for_mining_unscaled.csv,order_quarter,input,int32,Quarter of the order (1-4).,From order date.
+features_for_mining_unscaled.csv,order_month,input,int32,Month of the order (1-12).,From order date.
+features_for_mining_unscaled.csv,order_dayofweek,input,int32,Day of week of the order (0 = Monday ... 6 = Sunday).,From order date.
+features_for_mining_unscaled.csv,is_weekend,input,int64,1 if the order was placed on Saturday or Sunday.,order_dayofweek >= 5.
+features_for_mining_unscaled.csv,profit,outcome,float64,Profit of the line in USD. Do NOT use as an input when predicting is_loss_making (leakage).,fact_sales.profit.
+features_for_mining_unscaled.csv,profit_margin,outcome,float64,Profit divided by sales. Do NOT use as an input when predicting is_loss_making (leakage).,profit / sales.
+features_for_mining_unscaled.csv,is_loss_making,target,int64,TARGET for line-level classification: 1 if profit < 0 (18.7% of lines).,profit < 0.
+features_for_mining_unscaled.csv,is_returned,target,int64,Return flag. At line level it repeats for every line of a returned order; for return prediction use the order-level file.,fact_sales.is_returned.
+order_features_for_classification.csv,order_id,id,str,Order identifier. Lines of one order share it; use it for grouped cross-validation.,From the warehouse.
+order_features_for_classification.csv,customer_id,id,str,Customer identifier (dim_customer.customer_id).,From the warehouse.
+order_features_for_classification.csv,order_year,input,int32,Year of the order.,From order date.
+order_features_for_classification.csv,order_quarter,input,int32,Quarter of the order (1-4).,From order date.
+order_features_for_classification.csv,order_month,input,int32,Month of the order (1-12).,From order date.
+order_features_for_classification.csv,order_dayofweek,input,int32,Day of week of the order (0 = Monday ... 6 = Sunday).,From order date.
+order_features_for_classification.csv,n_lines,input,int64,Number of product lines in the order.,Count of lines per order_id.
+order_features_for_classification.csv,n_categories,input,int64,Number of different categories in the order (customer file: bought by the customer).,Distinct count.
+order_features_for_classification.csv,n_sub_categories,input,int64,Number of different sub-categories (order file: in the order; customer file: bought by the customer).,Distinct count.
+order_features_for_classification.csv,total_quantity,input,int64,Total units in the order (customer file: across all orders).,Sum of quantity.
+order_features_for_classification.csv,order_sales,input,float64,Total sales of the order in USD.,Sum of sales per order.
+order_features_for_classification.csv,order_profit,input,float64,Total profit of the order in USD.,Sum of profit per order.
+order_features_for_classification.csv,order_margin,input,float64,Order profit divided by order sales.,order_profit / order_sales.
+order_features_for_classification.csv,avg_discount,input,float64,Average discount rate (order file: over its lines; customer file: over all lines).,Mean of discount.
+order_features_for_classification.csv,max_discount,input,float64,Largest discount among the lines of the order.,Max of discount.
+order_features_for_classification.csv,shipping_cost_total,input,float64,Total shipping cost of the order in USD.,Sum of shipping_cost per order.
+order_features_for_classification.csv,shipping_cost_ratio,input,float64,Shipping cost divided by sales.,shipping_cost / sales.
+order_features_for_classification.csv,delivery_days,input,float64,Days from order date to ship date.,ship_date - order_date.
+order_features_for_classification.csv,customer_prev_orders,input,int64,Number of earlier orders by the same customer (0 = first order).,Cumulative count by customer in date order.
+order_features_for_classification.csv,segment_Consumer,input,int64,"1 if segment = 'Consumer', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,segment_Corporate,input,int64,"1 if segment = 'Corporate', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,segment_Home Office,input,int64,"1 if segment = 'Home Office', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,region_Central US,input,int64,"1 if region = 'Central US', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,region_Eastern US,input,int64,"1 if region = 'Eastern US', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,region_Southern US,input,int64,"1 if region = 'Southern US', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,region_Western US,input,int64,"1 if region = 'Western US', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,ship_mode_First Class,input,int64,"1 if ship_mode = 'First Class', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,ship_mode_Same Day,input,int64,"1 if ship_mode = 'Same Day', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,ship_mode_Second Class,input,int64,"1 if ship_mode = 'Second Class', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,ship_mode_Standard Class,input,int64,"1 if ship_mode = 'Standard Class', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,order_priority_Critical,input,int64,"1 if order_priority = 'Critical', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,order_priority_High,input,int64,"1 if order_priority = 'High', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,order_priority_Low,input,int64,"1 if order_priority = 'Low', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,order_priority_Medium,input,int64,"1 if order_priority = 'Medium', otherwise 0.",One-hot encoding.
+order_features_for_classification.csv,is_returned,target,int64,TARGET for return prediction: 1 if the order was returned (4.5% of orders).,fact_sales.is_returned.
+customer_features.csv,customer_id,id,str,Customer identifier (dim_customer.customer_id).,From the warehouse.
+customer_features.csv,segment,input,str,"Customer segment (Consumer, Corporate, Home Office).",dim_customer.
+customer_features.csv,first_order_year,input,int32,Year of the customer's first order.,Min order date.
+customer_features.csv,recency_days,input,int64,Days from the customer's last order to 2016-01-01.,Snapshot date - last order date.
+customer_features.csv,tenure_days,input,int64,Days between the customer's first and last order.,Last - first order date.
+customer_features.csv,frequency_orders,input,int64,Number of orders by the customer.,Distinct order_id.
+customer_features.csv,monetary_sales,input,float64,Total sales of the customer in USD.,Sum of sales.
+customer_features.csv,total_profit,input,float64,Total profit from the customer in USD (can be negative).,Sum of profit.
+customer_features.csv,profit_margin,outcome,float64,Profit divided by sales. Do NOT use as an input when predicting is_loss_making (leakage).,profit / sales.
+customer_features.csv,avg_order_value,input,float64,Total sales divided by number of orders.,monetary_sales / frequency_orders.
+customer_features.csv,total_quantity,input,int64,Total units in the order (customer file: across all orders).,Sum of quantity.
+customer_features.csv,avg_discount,input,float64,Average discount rate (order file: over its lines; customer file: over all lines).,Mean of discount.
+customer_features.csv,high_discount_share,input,float64,Share of the customer's lines discounted above 20%.,Mean of high_discount.
+customer_features.csv,avg_delivery_days,input,float64,Average delivery days over the customer's lines.,Mean of delivery_days.
+customer_features.csv,n_categories,input,int64,Number of different categories in the order (customer file: bought by the customer).,Distinct count.
+customer_features.csv,n_sub_categories,input,int64,Number of different sub-categories (order file: in the order; customer file: bought by the customer).,Distinct count.
+customer_features.csv,returned_orders,input,int64,Number of the customer's returned orders.,Sum of order-level is_returned.
+customer_features.csv,return_rate,input,float64,Returned orders divided by orders.,returned_orders / frequency_orders.
+customer_features.csv,share_furniture,input,float64,Share of the customer's sales in Furniture.,Sales share.
+customer_features.csv,share_office_supplies,input,float64,Share of the customer's sales in Office Supplies.,Sales share.
+customer_features.csv,share_technology,input,float64,Share of the customer's sales in Technology.,Sales share.
+customer_features_scaled.csv,customer_id,id,str,Customer identifier (dim_customer.customer_id).,From the warehouse.
+customer_features_scaled.csv,recency_days_z,input,float64,Standardized: Days from the customer's last order to 2016-01-01.,StandardScaler.
+customer_features_scaled.csv,tenure_days_z,input,float64,Standardized: Days between the customer's first and last order.,StandardScaler.
+customer_features_scaled.csv,frequency_orders_z,input,float64,Standardized: Number of orders by the customer.,StandardScaler.
+customer_features_scaled.csv,monetary_sales_z,input,float64,Standardized: Total sales of the customer in USD.,log1p then StandardScaler.
+customer_features_scaled.csv,total_profit_z,input,float64,Standardized: Total profit from the customer in USD (can be negative).,Signed log1p then StandardScaler.
+customer_features_scaled.csv,profit_margin_z,outcome,float64,Standardized: Profit divided by sales. Do NOT use as an input when predicting is_loss_making (leakage).,Winsorize 1%-99% then StandardScaler.
+customer_features_scaled.csv,avg_order_value_z,input,float64,Standardized: Total sales divided by number of orders.,log1p then StandardScaler.
+customer_features_scaled.csv,total_quantity_z,input,float64,Standardized: Total units in the order (customer file: across all orders).,log1p then StandardScaler.
+customer_features_scaled.csv,avg_discount_z,input,float64,Standardized: Average discount rate (order file: over its lines; customer file: over all lines).,StandardScaler.
+customer_features_scaled.csv,high_discount_share_z,input,float64,Standardized: Share of the customer's lines discounted above 20%.,StandardScaler.
+customer_features_scaled.csv,avg_delivery_days_z,input,float64,Standardized: Average delivery days over the customer's lines.,StandardScaler.
+customer_features_scaled.csv,n_categories_z,input,float64,Standardized: Number of different categories in the order (customer file: bought by the customer).,StandardScaler.
+customer_features_scaled.csv,n_sub_categories_z,input,float64,Standardized: Number of different sub-categories (order file: in the order; customer file: bought by the customer).,StandardScaler.
+customer_features_scaled.csv,return_rate_z,input,float64,Standardized: Returned orders divided by orders.,StandardScaler.
+customer_features_scaled.csv,share_furniture_z,input,float64,Standardized: Share of the customer's sales in Furniture.,StandardScaler.
+customer_features_scaled.csv,share_office_supplies_z,input,float64,Standardized: Share of the customer's sales in Office Supplies.,StandardScaler.
+customer_features_scaled.csv,share_technology_z,input,float64,Standardized: Share of the customer's sales in Technology.,StandardScaler.
+customer_features_scaled.csv,segment_Consumer,input,int64,"1 if segment = 'Consumer', otherwise 0.",One-hot encoding.
+customer_features_scaled.csv,segment_Corporate,input,int64,"1 if segment = 'Corporate', otherwise 0.",One-hot encoding.
+customer_features_scaled.csv,segment_Home Office,input,int64,"1 if segment = 'Home Office', otherwise 0.",One-hot encoding.
+basket_orders_subcategory.csv,order_id,id,str,Order identifier. Lines of one order share it; use it for grouped cross-validation.,From the warehouse.
+basket_orders_subcategory.csv,Accessories,input,int64,1 if the order contains at least one 'Accessories' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Appliances,input,int64,1 if the order contains at least one 'Appliances' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Art,input,int64,1 if the order contains at least one 'Art' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Binders,input,int64,1 if the order contains at least one 'Binders' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Bookcases,input,int64,1 if the order contains at least one 'Bookcases' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Chairs,input,int64,1 if the order contains at least one 'Chairs' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Copiers,input,int64,1 if the order contains at least one 'Copiers' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Envelopes,input,int64,1 if the order contains at least one 'Envelopes' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Fasteners,input,int64,1 if the order contains at least one 'Fasteners' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Furnishings,input,int64,1 if the order contains at least one 'Furnishings' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Labels,input,int64,1 if the order contains at least one 'Labels' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Machines,input,int64,1 if the order contains at least one 'Machines' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Paper,input,int64,1 if the order contains at least one 'Paper' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Phones,input,int64,1 if the order contains at least one 'Phones' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Storage,input,int64,1 if the order contains at least one 'Storage' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Supplies,input,int64,1 if the order contains at least one 'Supplies' line.,Order contains the sub-category.
+basket_orders_subcategory.csv,Tables,input,int64,1 if the order contains at least one 'Tables' line.,Order contains the sub-category.
