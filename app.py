@@ -2,11 +2,18 @@
 from __future__ import annotations
 
 import os
+import sqlite3
+import sys
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import pyodbc
 import streamlit as st
+
+try:
+    import pyodbc
+except ImportError:  # The hosted SQLite snapshot does not need an ODBC driver.
+    pyodbc = None
 
 st.set_page_config(page_title="Superstore | Retail Intelligence", page_icon="🛍️", layout="wide")
 
@@ -61,6 +68,8 @@ def connection_string(server: str, database: str, driver: str) -> str:
 
 @st.cache_data(ttl=600, show_spinner="Connecting to the Superstore warehouse…")
 def load_sales(server: str, database: str, driver: str) -> pd.DataFrame:
+    if pyodbc is None:
+        raise RuntimeError("pyodbc is required for the local SQL Server connection.")
     conn_str = connection_string(server, database, driver)
     query = """
     SELECT f.order_id, od.full_date AS order_date, c.customer_id, c.segment,
@@ -88,6 +97,19 @@ def load_sales(server: str, database: str, driver: str) -> pd.DataFrame:
     return data
 
 
+DEPLOYMENT_DB = Path(__file__).parent / "data" / "deploy" / "superstore_dashboard.sqlite"
+
+
+@st.cache_data(ttl=600, show_spinner="Loading the warehouse snapshot…")
+def load_sqlite_snapshot(path: str) -> pd.DataFrame:
+    with sqlite3.connect(path) as conn:
+        data = pd.read_sql_query("SELECT * FROM dashboard_sales", conn)
+    data["order_date"] = pd.to_datetime(data["order_date"])
+    for col in ("sales", "profit", "discount", "shipping_cost"):
+        data[col] = pd.to_numeric(data[col], errors="coerce")
+    return data
+
+
 def distinct_returned(frame: pd.DataFrame) -> int:
     return frame.loc[frame.is_returned.eq(1), "order_id"].nunique()
 
@@ -95,28 +117,47 @@ def distinct_returned(frame: pd.DataFrame) -> int:
 st.sidebar.markdown("<div class='eyebrow'>Retail intelligence</div>", unsafe_allow_html=True)
 st.sidebar.title("🛍️ Superstore")
 st.sidebar.caption("Sales · Profit · Returns")
-installed_drivers = pyodbc.drivers()
-driver_default = os.getenv("SQLSERVER_DRIVER") or next(
-    (candidate for candidate in ("ODBC Driver 18 for SQL Server", "ODBC Driver 17 for SQL Server", "SQL Server") if candidate in installed_drivers),
-    "ODBC Driver 18 for SQL Server",
-)
-with st.sidebar.expander("Warehouse connection"):
-    server = st.text_input("SQL Server", os.getenv("SQLSERVER_SERVER", "localhost"))
-    database = st.text_input("Database", os.getenv("SQLSERVER_DATABASE", "superstore_dw"))
-    if installed_drivers:
-        driver = st.selectbox("ODBC driver", installed_drivers, index=installed_drivers.index(driver_default) if driver_default in installed_drivers else 0)
-    else:
-        driver = st.text_input("ODBC driver", driver_default)
-    if st.button("Reconnect", use_container_width=True):
-        load_sales.clear()
-        st.rerun()
+configured_source = os.getenv("DASHBOARD_DATA_SOURCE", "").strip().lower()
+try:
+    configured_source = str(st.secrets.get("DASHBOARD_DATA_SOURCE", configured_source)).strip().lower()
+except Exception:
+    pass
+if configured_source not in {"sqlserver", "sqlite"}:
+    configured_source = "sqlite" if sys.platform.startswith("linux") and DEPLOYMENT_DB.exists() else "sqlserver"
+
+if configured_source == "sqlite":
+    st.sidebar.info("Data source: packaged warehouse snapshot")
+else:
+    installed_drivers = pyodbc.drivers() if pyodbc is not None else []
+    driver_default = os.getenv("SQLSERVER_DRIVER") or next(
+        (candidate for candidate in ("ODBC Driver 18 for SQL Server", "ODBC Driver 17 for SQL Server", "SQL Server") if candidate in installed_drivers),
+        "ODBC Driver 18 for SQL Server",
+    )
+    with st.sidebar.expander("Warehouse connection"):
+        server = st.text_input("SQL Server", os.getenv("SQLSERVER_SERVER", "localhost"))
+        database = st.text_input("Database", os.getenv("SQLSERVER_DATABASE", "superstore_dw"))
+        if installed_drivers:
+            driver = st.selectbox("ODBC driver", installed_drivers, index=installed_drivers.index(driver_default) if driver_default in installed_drivers else 0)
+        else:
+            driver = st.text_input("ODBC driver", driver_default)
+        if st.button("Reconnect", use_container_width=True):
+            load_sales.clear()
+            st.rerun()
 
 try:
-    sales = load_sales(server, database, driver)
+    if configured_source == "sqlite":
+        if not DEPLOYMENT_DB.exists():
+            raise FileNotFoundError(f"Warehouse snapshot not found: {DEPLOYMENT_DB}")
+        sales = load_sqlite_snapshot(str(DEPLOYMENT_DB))
+    else:
+        sales = load_sales(server, database, driver)
 except Exception as exc:
     st.title("Superstore Business Dashboard")
-    st.error("Could not connect to the SQL Server warehouse.")
-    st.markdown("Check that SQL Server is running, `superstore_dw` is loaded, and the selected ODBC driver is installed. This app uses Windows Authentication.")
+    st.error("Could not load the warehouse data.")
+    if configured_source == "sqlite":
+        st.markdown("The packaged database snapshot is missing. Create it from the local `superstore_dw` warehouse using `python database/export_dashboard_snapshot.py`.")
+    else:
+        st.markdown("Check that SQL Server is running, `superstore_dw` is loaded, and the selected ODBC driver is installed. This app uses Windows Authentication.")
     with st.expander("Connection details"):
         st.code(str(exc))
     st.stop()
@@ -161,7 +202,8 @@ margin = total_profit / total_sales * 100 if total_sales else 0
 return_rate = returned_orders / orders * 100 if orders else 0
 aov = total_sales / orders if orders else 0
 
-st.markdown("<div class='eyebrow'>Business intelligence · SQL Server warehouse</div>", unsafe_allow_html=True)
+source_label = "SQL Server warehouse" if configured_source == "sqlserver" else "warehouse database snapshot"
+st.markdown(f"<div class='eyebrow'>Business intelligence · {source_label}</div>", unsafe_allow_html=True)
 st.title("Retail Sales, Profit & Returns")
 st.markdown(f"<div class='subtle'>{len(data):,} product lines · {orders:,} distinct orders · {start_date:%b %d, %Y} – {end_date:%b %d, %Y}</div>", unsafe_allow_html=True)
 st.write("")
@@ -276,4 +318,4 @@ with returns_tab:
     else:
         st.dataframe(returned_lines, hide_index=True, use_container_width=True)
 
-st.caption("Source: SQL Server `superstore_dw` · Revenue measures are at product-line grain; order counts use distinct IDs.")
+st.caption(f"Source: {source_label} · Revenue measures are at product-line grain; order counts use distinct IDs.")

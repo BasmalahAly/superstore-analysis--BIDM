@@ -95,6 +95,23 @@ streamlit run app.py
 
 يستخدم هذا السكريبت ملف `database/superstore_dw_import.sql` وتعريف ODBC المثبت، ويطلب كتابة `REBUILD` فقط إذا كانت قاعدة `superstore_dw` موجودة بالفعل لأن ملف الاستيراد يعيد إنشاء جداولها. عند تثبيت Express بالاسم الافتراضي `SQLEXPRESS`، استخدم `localhost\SQLEXPRESS` لخادم الداشبورد.
 
+### نشر اللوحة على Streamlit Community Cloud
+
+Community Cloud لا يستطيع الوصول إلى SQL Server المثبت على جهازك. للنشر، أنشئ نسخة SQLite من استعلام مستودع البيانات بعد تحميله محليًا، ثم ارفع ملف قاعدة البيانات الناتج إلى GitHub:
+
+```powershell
+$env:SQLSERVER_SERVER = "localhost\SQLEXPRESS"
+$env:SQLSERVER_DATABASE = "superstore_dw"
+.\.venv\Scripts\python.exe database\export_dashboard_snapshot.py
+git add data/deploy/superstore_dashboard.sqlite
+git commit -m "Add dashboard database snapshot"
+git push
+```
+
+الملف الناتج نسخة قاعدة بيانات للوحة مأخوذة مباشرة من جداول `superstore_dw`، وليس من ملف البيانات الخام. في [Streamlit Community Cloud](https://share.streamlit.io/) اختاروا هذا المستودع، الفرع `main`، وملف `app.py`. سيستخدم التطبيق نسخة قاعدة البيانات عند التشغيل على Linux، بينما يستمر التشغيل المحلي على Windows بالاتصال بـ SQL Server. بعد تحديث المستودع، أعيدوا تشغيل التطبيق المنشور ليقرأ النسخة الجديدة.
+
+**ملاحظة:** نسخة SQLite المنشورة ثابتة حتى تصديرها ورفعها مرة أخرى؛ وهي مناسبة لعرض المشروع. لا تضعوا كلمات مرور أو بيانات اتصال سرية في المستودع. النشر يحتاج تسجيل الدخول وربط حساب Streamlit بـ GitHub من المتصفح.
+
 ### ملاحظات تفسير المرتجعات
 
 مصدر المرتجعات يحدد `Order ID` فقط ولا يحدد المنتج أو الكمية أو القيمة المرتجعة أو سبب الإرجاع. لذلك تُحسب الطلبات ومعدلات الإرجاع على مستوى الطلب. تعرض مقارنة الفئات الطلبات المرتجعة التي احتوت على الفئة؛ قد يظهر الطلب متعدد الفئات ضمن أكثر من فئة، وهذا لا يثبت أن منتجًا من تلك الفئة هو الذي أُرجع. لا تعرض اللوحة تكلفة مالية للمرتجعات لعدم توفرها في المستودع.
