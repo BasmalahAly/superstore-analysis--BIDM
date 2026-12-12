@@ -95,21 +95,6 @@ streamlit run app.py
 
 يستخدم هذا السكريبت ملف `database/superstore_dw_import.sql` وتعريف ODBC المثبت، ويطلب كتابة `REBUILD` فقط إذا كانت قاعدة `superstore_dw` موجودة بالفعل لأن ملف الاستيراد يعيد إنشاء جداولها. عند تثبيت Express بالاسم الافتراضي `SQLEXPRESS`، استخدم `localhost\SQLEXPRESS` لخادم الداشبورد.
 
-### Deploying to Streamlit Community Cloud
-
-Streamlit Community Cloud cannot connect to SQL Server running on your computer. After loading the local warehouse, export the dashboard query to a SQLite database and push that database file to GitHub:
-
-```powershell
-.\.venv\Scripts\python.exe database\export_dashboard_snapshot.py
-git add data/deploy/superstore_dashboard.sqlite
-git commit -m "Add dashboard database snapshot"
-git push
-```
-
-The exported SQLite file is created from the `superstore_dw` warehouse tables; it does not use the raw source file. In [Streamlit Community Cloud](https://share.streamlit.io/), select this repository, the `main` branch, and `app.py`. The hosted app reads the SQLite database on Linux. The local Windows app continues to connect to SQL Server. Export and push a new snapshot whenever the warehouse data changes.
-
-**Note:** The hosted SQLite database is a snapshot and remains unchanged until you export and push it again. Do not commit passwords or private connection credentials. Sign in to Streamlit Community Cloud and connect your GitHub account to deploy the app.
-
 ### ملاحظات تفسير المرتجعات
 
 مصدر المرتجعات يحدد `Order ID` فقط ولا يحدد المنتج أو الكمية أو القيمة المرتجعة أو سبب الإرجاع. لذلك تُحسب الطلبات ومعدلات الإرجاع على مستوى الطلب. تعرض مقارنة الفئات الطلبات المرتجعة التي احتوت على الفئة؛ قد يظهر الطلب متعدد الفئات ضمن أكثر من فئة، وهذا لا يثبت أن منتجًا من تلك الفئة هو الذي أُرجع. لا تعرض اللوحة تكلفة مالية للمرتجعات لعدم توفرها في المستودع.
