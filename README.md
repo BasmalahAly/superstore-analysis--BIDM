@@ -95,22 +95,20 @@ streamlit run app.py
 
 يستخدم هذا السكريبت ملف `database/superstore_dw_import.sql` وتعريف ODBC المثبت، ويطلب كتابة `REBUILD` فقط إذا كانت قاعدة `superstore_dw` موجودة بالفعل لأن ملف الاستيراد يعيد إنشاء جداولها. عند تثبيت Express بالاسم الافتراضي `SQLEXPRESS`، استخدم `localhost\SQLEXPRESS` لخادم الداشبورد.
 
-### نشر اللوحة على Streamlit Community Cloud
+### Deploying to Streamlit Community Cloud
 
-Community Cloud لا يستطيع الوصول إلى SQL Server المثبت على جهازك. للنشر، أنشئ نسخة SQLite من استعلام مستودع البيانات بعد تحميله محليًا، ثم ارفع ملف قاعدة البيانات الناتج إلى GitHub:
+Streamlit Community Cloud cannot connect to SQL Server running on your computer. After loading the local warehouse, export the dashboard query to a SQLite database and push that database file to GitHub:
 
 ```powershell
-$env:SQLSERVER_SERVER = "localhost\SQLEXPRESS"
-$env:SQLSERVER_DATABASE = "superstore_dw"
 .\.venv\Scripts\python.exe database\export_dashboard_snapshot.py
 git add data/deploy/superstore_dashboard.sqlite
 git commit -m "Add dashboard database snapshot"
 git push
 ```
 
-الملف الناتج نسخة قاعدة بيانات للوحة مأخوذة مباشرة من جداول `superstore_dw`، وليس من ملف البيانات الخام. في [Streamlit Community Cloud](https://share.streamlit.io/) اختاروا هذا المستودع، الفرع `main`، وملف `app.py`. سيستخدم التطبيق نسخة قاعدة البيانات عند التشغيل على Linux، بينما يستمر التشغيل المحلي على Windows بالاتصال بـ SQL Server. بعد تحديث المستودع، أعيدوا تشغيل التطبيق المنشور ليقرأ النسخة الجديدة.
+The exported SQLite file is created from the `superstore_dw` warehouse tables; it does not use the raw source file. In [Streamlit Community Cloud](https://share.streamlit.io/), select this repository, the `main` branch, and `app.py`. The hosted app reads the SQLite database on Linux. The local Windows app continues to connect to SQL Server. Export and push a new snapshot whenever the warehouse data changes.
 
-**ملاحظة:** نسخة SQLite المنشورة ثابتة حتى تصديرها ورفعها مرة أخرى؛ وهي مناسبة لعرض المشروع. لا تضعوا كلمات مرور أو بيانات اتصال سرية في المستودع. النشر يحتاج تسجيل الدخول وربط حساب Streamlit بـ GitHub من المتصفح.
+**Note:** The hosted SQLite database is a snapshot and remains unchanged until you export and push it again. Do not commit passwords or private connection credentials. Sign in to Streamlit Community Cloud and connect your GitHub account to deploy the app.
 
 ### ملاحظات تفسير المرتجعات
 
