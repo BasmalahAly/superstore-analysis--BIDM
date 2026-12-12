@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy
+scipy
+matplotlib
+seaborn
+scikit-learn
+jupyter
+# only needed to read the live SQL Server warehouse (DATA_SOURCE = "sqlserver"):
+sqlalchemy>=2.0
+pyodbc
